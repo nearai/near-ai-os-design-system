@@ -1055,7 +1055,7 @@
     "note": "Flat glass: one soft drop shadow for anything that floats; nothing painted inside a pane casts a shadow. The edge-classic-* shadows are the optional Classic (expressive) treatment.",
     "tokens": {
       "shadow-float": {
-        "usage": "Panes, popovers, menus, node cards, the floating map overlay.",
+        "usage": "The window frame on web, popovers, menus, node cards, the floating map overlay.",
         "values": {
           "light": "0 14px 30px #0000001f",
           "dark": "0 18px 36px #02030a99",
@@ -1074,6 +1074,17 @@
           "dark-hc": "0 24px 60px #00000080",
           "gateway-light": "0 24px 60px #00000039",
           "gateway-dark": "0 24px 60px #00000080"
+        }
+      },
+      "shadow-pane-inset": {
+        "usage": "The sunken lip of a pane set into the window frame. No lit line, and nothing wider than 2px.",
+        "values": {
+          "light": "inset 0 0 2px #0000001d, inset 0 1px 2px #0000001d",
+          "dark": "inset 0 0 2px #00000040, inset 0 1px 2px #00000040",
+          "light-hc": "inset 0 0 2px #0000001d, inset 0 1px 2px #0000001d",
+          "dark-hc": "inset 0 0 2px #00000040, inset 0 1px 2px #00000040",
+          "gateway-light": "inset 0 0 2px #0000001d, inset 0 1px 2px #0000001d",
+          "gateway-dark": "inset 0 0 2px #00000040, inset 0 1px 2px #00000040"
         }
       },
       "shadow-check": {
@@ -1139,11 +1150,11 @@
       },
       "space-8": {
         "value": "8px",
-        "usage": "Gap between buttons in a bar, menu padding, list-row column gap."
+        "usage": "The window frame round panes and between them (pane-gap), gap between buttons in a bar, menu padding, list-row column gap."
       },
       "space-10": {
         "value": "10px",
-        "usage": "Gap between panes and between cards (pane-gap, card-gap)."
+        "usage": "Gap between cards (card-gap), a side sheet's inset."
       },
       "space-12": {
         "value": "12px",
@@ -1182,8 +1193,8 @@
         "usage": "Hero and marketing section spacing (expressive only)."
       },
       "pane-gap": {
-        "value": "10px",
-        "usage": "Between floating panes in a window (and the window edge on web)."
+        "value": "8px",
+        "usage": "The window frame: between the panes set into it, and from them to the window edge."
       },
       "pane-padding": {
         "value": "12px",
@@ -1370,6 +1381,10 @@
       "size-tool-tile": {
         "value": "22px",
         "usage": "Tool and folder tile (30 large)."
+      },
+      "size-window-bar": {
+        "value": "40px",
+        "usage": "The bar on the window frame over the panes: the window controls and the toolbar."
       },
       "size-pane-main": {
         "value": "440px",

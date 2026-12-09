@@ -72,12 +72,14 @@ The owner's standing rulings, one line each. Each cites its source; the source h
 18. Proof greens are calmer than success greens (NDS-43).
 19. The marketing look (brand faces, void ground, dithered pixel art, glowing flat buttons) stays on marketing pages; app surfaces never borrow it (NDS-45).
 20. Copy is sentence case, with no exclamation marks, no emoji, no bare "OK"; buttons name the action (brand book, Content fundamentals).
+21. A window is one continuous frame with its panes set into it, 8 round them and between them; the window controls and toolbar sit on the frame (NDS-54).
 
 ## Rejected: do not propose again without a new reason
 
 - A Cyber-Classical or any other alternate app theme (NDS-46).
 - Purple as Gateway's accent (NDS-22).
 - A bare refresh glyph, or a round refresh button (NDS-36).
+- Detached panes: a window whose panes stand apart with the desktop or scene showing between them (NDS-54).
 - Shimmer on cards (NDS-40).
 - A navigation drawer (NDS-13; the chat's inherited drawer is its own, NDS-49).
 - Colored Download or install buttons (NDS-42).

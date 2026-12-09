@@ -671,9 +671,9 @@ object NearAISpacing {
     val space4 = 4.dp
     /** Inline gap: dot to label, icon to label, chip padding. */
     val space6 = 6.dp
-    /** Gap between buttons in a bar, menu padding, list-row column gap. */
+    /** The window frame round panes and between them (pane-gap), gap between buttons in a bar, menu padding, list-row column gap. */
     val space8 = 8.dp
-    /** Gap between panes and between cards (pane-gap, card-gap). */
+    /** Gap between cards (card-gap), a side sheet's inset. */
     val space10 = 10.dp
     /** Pane padding, card padding (vertical), field horizontal padding plus 2. */
     val space12 = 12.dp
@@ -693,8 +693,8 @@ object NearAISpacing {
     val space48 = 48.dp
     /** Hero and marketing section spacing (expressive only). */
     val space64 = 64.dp
-    /** Between floating panes in a window (and the window edge on web). */
-    val paneGap = 10.dp
+    /** The window frame: between the panes set into it, and from them to the window edge. */
+    val paneGap = 8.dp
     /** Inside a pane. */
     val panePadding = 12.dp
     /** Card vertical padding (quiet card 10). */
@@ -789,6 +789,8 @@ object NearAISize {
     val sizeGlyph = 16.dp
     /** Tool and folder tile (30 large). */
     val sizeToolTile = 22.dp
+    /** The bar on the window frame over the panes: the window controls and the toolbar. */
+    val sizeWindowBar = 40.dp
     /** The main (navigation) pane in a three-pane window. */
     val sizePaneMain = 440.dp
     /** The inspector pane (two thirds of the main pane). */

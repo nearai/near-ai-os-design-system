@@ -758,9 +758,9 @@ public enum NearAISpacing {
     public static let space4: CGFloat = 4
     /// Inline gap: dot to label, icon to label, chip padding.
     public static let space6: CGFloat = 6
-    /// Gap between buttons in a bar, menu padding, list-row column gap.
+    /// The window frame round panes and between them (pane-gap), gap between buttons in a bar, menu padding, list-row column gap.
     public static let space8: CGFloat = 8
-    /// Gap between panes and between cards (pane-gap, card-gap).
+    /// Gap between cards (card-gap), a side sheet's inset.
     public static let space10: CGFloat = 10
     /// Pane padding, card padding (vertical), field horizontal padding plus 2.
     public static let space12: CGFloat = 12
@@ -780,8 +780,8 @@ public enum NearAISpacing {
     public static let space48: CGFloat = 48
     /// Hero and marketing section spacing (expressive only).
     public static let space64: CGFloat = 64
-    /// Between floating panes in a window (and the window edge on web).
-    public static let paneGap: CGFloat = 10
+    /// The window frame: between the panes set into it, and from them to the window edge.
+    public static let paneGap: CGFloat = 8
     /// Inside a pane.
     public static let panePadding: CGFloat = 12
     /// Card vertical padding (quiet card 10).
@@ -876,6 +876,8 @@ public enum NearAISize {
     public static let sizeGlyph: CGFloat = 16
     /// Tool and folder tile (30 large).
     public static let sizeToolTile: CGFloat = 22
+    /// The bar on the window frame over the panes: the window controls and the toolbar.
+    public static let sizeWindowBar: CGFloat = 40
     /// The main (navigation) pane in a three-pane window.
     public static let sizePaneMain: CGFloat = 440
     /// The inspector pane (two thirds of the main pane).

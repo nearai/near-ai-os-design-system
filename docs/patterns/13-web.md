@@ -26,22 +26,23 @@ Classify layout by the width of the window or the container, never by device (ND
 
 ## The glass app shell
 
-The shell is a scene with panes floating on it. Panes are the navigation layer (glass); everything inside a pane is the content layer (painted); menus, popovers and the command palette are the floating layer (NDS-9). See Glass and materials for the recipes.
+The shell is one window frame on a scene, with the panes set into it (NDS-54). Panes are the navigation layer (glass); everything inside a pane is the content layer (painted); menus, popovers and the command palette are the floating layer (NDS-9). See Glass and materials for the recipes.
 
 | Region | Layer | Web recipe | No `backdrop-filter` support | Reduced transparency, forced colors, slow device |
 |---|---|---|---|---|
 | Page ground | Scene | `.nr-scene`: `scene`, `scene-warm`, `scene-glow-1` to `-3`, filling `100dvh` | Same | Flat `scene` |
-| Rail, sidebar, panes | Navigation | `.nr-pane`: `blur-pane` under `glass-veil` and `pane-fill`, `radius-pane`, `shadow-float` | `pane-base` | `pane-opaque` |
+| Window frame | Navigation | `.nr-pane-layout`: `blur-pane` under `glass-veil` and `well`, `shadow-float` | `pane-base` | `pane-opaque` |
+| Rail, sidebar, panes | Navigation | `.nr-pane` in the frame: `glass-veil` and `pane-fill` with no blur of its own, `radius-pane`, `shadow-pane-inset` | `pane-base` | `pane-opaque` |
 | Top and bottom bars at compact | Navigation | `blur-bar` under `glass-veil`, shown once content scrolls under the bar | `pane-base` | `pane-opaque` |
 | Cards, rows, fields, charts | Content | `card`, `card-quiet`, `field`, `control`, `surface-chart` | Same | Same, plus `edge-hc` in the `-hc` themes |
 | Menus, popovers, tooltips, `CommandPalette` | Floating | `.nr-floating`: `blur-floating` under `popover` or `menu` | `pane-base` | `pane-opaque` |
 | `Modal` | Modal | `pane-base` and `pane-fill`, `shadow-modal`, over `scrim-modal` and `blur-scrim` | Scrim without blur | Scrim without blur |
 
-**Spacing.** Panes sit `pane-gap` (10) from each other and from the viewport edge, and content sits `pane-padding` (12) inside a pane, so content lands 22 from the window edge. Pages without panes (compact screens, settings at compact) use `margin-compact` 16 and `margin-medium` 24 directly; marketing pages use their own grid (see *Marketing pages*). Where an element hugs its container, its corners are concentric (outer radius minus the padding between them, never below `radius-tile`).
+**Spacing.** The frame shows `pane-gap` (8) round the panes and between them, and content sits `pane-padding` (12) inside a pane, so content lands 20 from the window edge. Pages without panes (compact screens, settings at compact) use `margin-compact` 16 and `margin-medium` 24 directly; marketing pages use their own grid (see *Marketing pages*). Where an element hugs its container, its corners are concentric (outer radius minus the padding between them, never below `radius-tile`).
 
 **The glass budget.** Show about four glass surfaces per viewport and at most one large blurred surface. Count every pane, bar and floating surface that has its own `backdrop-filter`.
 
-- The panes of the window form one glass group. Render one shared backdrop element clipped to the panes (the grouping rule in Glass and materials), so the panes count as one large surface. If the build cannot share a backdrop, keep `blur-pane` on the main pane only and paint `glass-veil` and `pane-fill` straight over the scene for the others. The scene is a static gradient, so a blurred copy of it looks almost the same as an unblurred one.
+- The window frame holds the one large blur, and the panes set into it are painted, so the window counts as one large surface. If the build cannot afford it, paint the frame straight over the scene with no blur. The scene is a static gradient, so a blurred copy of it looks almost the same as an unblurred one.
 - A control group floating inside a pane (the Traces / Private AI `SegmentedControl` over the map, a zoom `Toolbar`, a node card) is painted with `popover` and takes no blur of its own. A second blur there is glass on glass.
 - Open one floating surface at a time. A submenu replaces nothing and counts as the same surface.
 
@@ -125,7 +126,7 @@ Use the three M3 canonical layouts before inventing one. Each states its panes p
 
 **Feed.** A grid of cards. Examples: Home's `StatCard`s (Waiting, Contributed, Credit) and icon cards (Missions, Private AI Settings); a mission or model catalogue. One column at compact; add columns from medium as the container widens; keep every card's text inside `size-readable-width`. A whole-card link has the role of a link and one target.
 
-**The three-pane window on the web.** Gateway's floating three-pane window (main 440, flexible content, inspector 293) translates by class. The browser window cannot grow to the right the way the Mac window does, so a pane that no longer fits swaps places with another.
+**The three-pane window on the web.** Gateway's three-pane window (main 440, flexible content, inspector 293) translates by class. The browser window cannot grow to the right the way the Mac window does, so a pane that no longer fits swaps places with another.
 
 | Class | Main pane | Content (map) | Inspector |
 |---|---|---|---|

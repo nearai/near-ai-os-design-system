@@ -141,11 +141,11 @@ visionOS uses SF Pro through the system text styles and Dynamic Type. Body is 17
 
 ### The three-pane window
 
-The Mac's floating three-pane window becomes one visionOS window with columns. The panes stay inside that one window, because one window is one glass and three windows for one task are too many.
+The Mac's three-pane window becomes one visionOS window with columns. The panes stay inside that one window, because one window is one glass and three windows for one task are too many.
 
 | Mac (Gateway monitor) | visionOS | Android XR |
 |---|---|---|
-| Window, default 1193 by 614 | One window, default 1280 by 720, resizable; layout by class | One panel, 1024 by 720 (expanded: two panes) |
+| Window, default 1205 by 614 | One window, default 1280 by 720, resizable; layout by class | One panel, 1024 by 720 (expanded: two panes) |
 | Tabs in the main pane: Home / Private AI / Traces / Insights | Vertical tab bar ornament on the leading edge, with the decisions-owed badge on Traces | Rail orbiter on the leading edge |
 | Main pane: notices, list controls, the Traces tree | List column, about `size-pane-main` 440 | List pane |
 | Content pane: the map | Detail column, flexible. The floating Traces / Private AI `SegmentedControl` stays in the window on thin material | Detail pane |
@@ -158,7 +158,7 @@ The Mac's floating three-pane window becomes one visionOS window with columns. T
 
 At 1280 pt the three columns fit with room to spare (440 + 293 leaves 547 for the map). When people narrow the window, the columns collapse in the same order as on iPad: the inspector first, then the map into the navigation stack.
 
-Inside the window, the Mac's floating panes and the gaps between them become columns of one glass, separated by the regular material and `rule` lines. Cards, notices and the trace review card sit on the regular material; their buttons sit on the thin material. Gateway's accent comes from `gateway-dark`, the parent's blue since NDS-22.
+Inside the window, the Mac's frame and the panes set into it become columns of one glass, separated by the regular material and `rule` lines. Cards, notices and the trace review card sit on the regular material; their buttons sit on the thin material. Gateway's accent comes from `gateway-dark`, the parent's blue since NDS-22.
 
 ### Chat and agent runs
 

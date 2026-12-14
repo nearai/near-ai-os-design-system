@@ -19,7 +19,7 @@ A surface that rises over part of the screen for a scoped task tied to what is b
 5. Body: scrolls on its own once taller than the detent.
 6. Footer (optional): an `ActionBar`.
 
-Side sheet: `size-panel-width` (380) wide, inset `pane-gap` from the window edges, all corners `radius-pane`, a start-aligned header with a close button that is always present, an `ActionBar` at the bottom.
+Side sheet: `size-panel-width` (380) wide, inset `space-10` from the window edges, all corners `radius-pane`, a start-aligned header with a close button that is always present, an `ActionBar` at the bottom.
 
 ## Sizes by density
 
@@ -75,7 +75,7 @@ Side sheet: `size-panel-width` (380) wide, inset `pane-gap` from the window edge
 - Do pair Done with Cancel or Back, never all three (HIG).
 - Do keep content supplementary to what is behind the sheet.
 - Don't put a modal bottom sheet on a desktop window; use a side sheet, `Menu` or `Modal`.
-- Don't inset a side sheet more than `pane-gap`.
+- Don't inset a side sheet more than `space-10`.
 
 ## Source
 

@@ -112,8 +112,8 @@ Every field reports two values: a live one while it is being edited and a commit
 
 A pro-tool window (an agent workbench: runs, transcript or canvas, inspector, console) docks several panels into the window.
 
-- Each dock region is a `Pane` with the flat-glass geometry, `pane-gap` 10 apart. Dense changes what is inside a pane, never the pane itself.
-- The gap is the splitter. It shows the resize pointer; double-click resets the default size; dragging below a panel's 275 minimum collapses it to a tab.
+- Each dock region is a `Pane` with the flat-glass geometry, set into the window frame `pane-gap` 8 apart (NDS-54). Dense changes what is inside a pane, never the pane itself.
+- The frame between two panes is the splitter. It shows the resize pointer; double-click resets the default size; dragging below a panel's 275 minimum collapses it to a tab.
 - Several panels can share a pane as `Tabs` in the pane header. Each pane has a More menu: Move to New Window, Close, Reset Layout.
 - Layouts persist per window across restarts. Window > Reset Layout restores the default.
 

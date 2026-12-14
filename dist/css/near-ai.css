@@ -753,10 +753,10 @@ body {
   align-items: center;
   background: var(--scrim);
 }
-.nr-sheet-layer--side { flex-direction: row; justify-content: flex-end; align-items: stretch; padding: var(--pane-gap); }
+.nr-sheet-layer--side { flex-direction: row; justify-content: flex-end; align-items: stretch; padding: var(--space-10); }
 /* Documentation only: the layer drawn in place, the uncovered screen above. */
 .nr-sheet-layer--static { position: relative; inset: auto; z-index: auto; overflow: hidden; border-radius: var(--radius-pane); padding-top: var(--space-64); }
-.nr-sheet-layer--static.nr-sheet-layer--side { padding: var(--pane-gap) var(--pane-gap) var(--pane-gap) var(--space-32); }
+.nr-sheet-layer--static.nr-sheet-layer--side { padding: var(--space-10) var(--space-10) var(--space-10) var(--space-32); }
 
 .nr-sheet {
   box-sizing: border-box;
@@ -2936,8 +2936,10 @@ body {
 
 /* ===========================================================================
    Pane extensions and the three-pane window. Main 440 fixed, content
-   flexible (min 360, takes every window resize), inspector 293 fixed,
-   10px gaps, no window padding. Opening a pane grows the window rightward.
+   flexible (min 360, takes every window resize), inspector 293 fixed, all
+   set into one continuous frame that shows 8px round them and between them
+   (NDS-54). The frame holds the window's one blur; the panes in it are
+   painted. Opening a pane grows the window rightward.
    =========================================================================== */
 .nr-pane--inspector { padding: var(--inspector-padding-y) var(--inspector-padding-x); }
 .nr-pane--flush { padding: 0; overflow: hidden; }
@@ -2947,11 +2949,49 @@ body {
   backdrop-filter: none;
 }
 .nr-pane-layout {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: stretch;
   gap: var(--pane-gap);
   min-width: 0;
+  padding: var(--pane-gap);
+  border-radius: calc(var(--radius-pane) + var(--pane-gap));
+  background-color: var(--glass-veil);
+  background-image: linear-gradient(var(--well), var(--well));
+  -webkit-backdrop-filter: var(--blur-pane);
+  backdrop-filter: var(--blur-pane);
+  box-shadow: var(--shadow-float);
+}
+.nr-pane-layout:has(> .nr-pane-layout__bar) { padding-top: var(--size-window-bar); }
+/* Over the main pane, so it stays put when another pane opens or closes. */
+.nr-pane-layout__bar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--pane-gap);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: var(--size-pane-main);
+  max-width: calc(100% - 2 * var(--pane-gap));
+  height: var(--size-window-bar);
+}
+.nr-pane-layout__bar > .nr-toolbar { flex: 1 1 auto; }
+.nr-pane-layout > .nr-pane {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--shadow-pane-inset);
+}
+[data-theme$="-hc"] .nr-pane-layout { box-shadow: inset 0 0 0 1px var(--edge-hc), var(--shadow-float); }
+[data-theme$="-hc"] .nr-pane-layout > .nr-pane { box-shadow: inset 0 0 0 1px var(--edge-hc); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nr-pane-layout { background-color: var(--pane-base); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nr-pane-layout { background-color: var(--pane-opaque); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .nr-pane-layout { border: 1px solid CanvasText; background: Canvas; }
 }
 .nr-pane-layout > .nr-pane { display: flex; flex-direction: column; gap: var(--card-gap); min-height: 0; }
 .nr-pane-layout__main { flex: none; width: var(--size-pane-main); }

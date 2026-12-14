@@ -20,7 +20,7 @@ Apple's binary size classes only choose idiom-specific components: a tab bar or 
 
 ## The desktop window
 
-The lead desktop layout is trace-commons' floating three-pane window (`Pane`):
+The lead desktop layout is trace-commons' three-pane window (`Pane`):
 
 | Pane | Width | Behavior |
 |---|---|---|
@@ -28,7 +28,7 @@ The lead desktop layout is trace-commons' floating three-pane window (`Pane`):
 | Content (map, document, canvas) | flexible, minimum `size-pane-content-min` 360 | Takes window resizes; content layer |
 | Inspector | `size-pane-inspector` 293 (two thirds of main) | Opens on demand (a selection, a review); nothing closes it automatically |
 
-Panes float `pane-gap` 10 apart with no window padding; opening a pane grows the window to the right by the pane plus its gap and closing one shrinks it from the right, so nothing else moves. Near the screen edge the window slides left just enough to show the new pane, and closing never snaps it back (NDS-35). Pane widths are remembered per window. On first launch the window shows the inspector at a screen width of `bp-inspector` 900 and the content pane at `bp-map` 1100. The default window is 1193 by 614; the traffic lights sit inside the main pane, which reserves 78 by 30 for them.
+The panes are set into one continuous frame, `pane-gap` 8 round them and between them (NDS-54); opening a pane grows the window to the right by the pane plus its gap and closing one shrinks it from the right, so nothing else moves. Near the screen edge the window slides left just enough to show the new pane, and closing never snaps it back (NDS-35). Pane widths are remembered per window. On first launch the window shows the inspector at a screen width of `bp-inspector` 900 and the content pane at `bp-map` 1100. The default window is 1205 by 614; the traffic lights and the toolbar sit on the frame, in a `size-window-bar` 40 bar over the panes that reserves 78 by 30 for the lights.
 
 Lay tab content out for the main pane's default first: at 440 with 16 insets the content is 408 wide, one column, two columns above about 690. The first element of every tab sits 16 below the tab bar; the pane owns that gap.
 

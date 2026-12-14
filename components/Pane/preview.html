@@ -1,11 +1,11 @@
-<!-- @dsCard group="Containers" height=470 subtitle="The three-pane window in miniature, and the pane tiers at full size" -->
+<!-- @dsCard group="Containers" height=490 subtitle="The three-pane window in miniature, and the pane tiers at full size" -->
 <!doctype html>
 <html>
 <head><meta charset="utf-8"><title>Pane — preview</title></head>
 <body>
 <div class="nr-preview nr-scene">
   <div class="nr-pane-layout nr-pane-layout--miniature nr-compact" style="width: 100%" aria-label="Near.ai window, three panes">
-    <section class="nr-pane nr-pane-layout__main" aria-label="Main pane">
+    <div class="nr-pane-layout__bar">
       <div class="nr-toolbar" role="toolbar" aria-label="Window">
         <span class="nr-toolbar__window-controls" aria-hidden="true"><span class="nr-toolbar__window-light"></span><span class="nr-toolbar__window-light"></span><span class="nr-toolbar__window-light"></span></span>
         <span class="nr-toolbar__spacer"></span>
@@ -15,6 +15,8 @@
           <button class="nr-toolbar__button" aria-label="Inspector" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M14.5 5v14"/></svg></button>
         </span>
       </div>
+    </div>
+    <section class="nr-pane nr-pane-layout__main" aria-label="Main pane">
       <div class="nr-tabs nr-tabs--bleed" style="--nr-tabs-count: 3; --nr-tabs-index: 2">
         <div class="nr-tabs__list" role="tablist" aria-label="Sections">
           <button class="nr-tabs__tab mac-body" role="tab" aria-selected="false" tabindex="-1">Home</button>
@@ -43,7 +45,7 @@
       <div class="nr-card nr-card--quiet nr-stack"><div class="mac-body-strong">Safeguards</div><div class="mac-caption nr-text-secondary">Secrets removed before review</div></div>
     </section>
   </div>
-  <div class="web-caption nr-text-secondary" style="width: 100%">Main 440 to start, sharing a divider with the content pane · content at least 360, takes window resizes · inspector 293, fixed · 10 between panes. Opening a pane grows the window to the right; near the screen edge it slides left.</div>
+  <div class="web-caption nr-text-secondary" style="width: 100%">Main 440 to start, sharing a divider with the content pane · content at least 360, takes window resizes · inspector 293, fixed · one frame, 8 round the panes and between them. Opening a pane grows the window to the right; near the screen edge it slides left.</div>
 
   <section class="nr-pane nr-stack" style="width: 232px" aria-label="Pane">
     <div class="web-eyebrow nr-upper nr-text-tertiary">Pane · 12 padding</div>

@@ -4,7 +4,7 @@ A toolbar holds a screen's frequent commands in at most three groups along the t
 
 ## When to use
 
-- The top row of a window's main pane: pane toggles and Settings (desktop). Options that belong to one list live in that list's own menu, not in the toolbar.
+- The bar on a window's frame, over the main pane: pane toggles and Settings (desktop). Options that belong to one list live in that list's own menu, not in the toolbar.
 - A page header on web and tablet: back, title, tools, the one primary action (Run agent).
 - A floating or docked bar on phones for a screen below the top level (reviewing a trace: Look inside, Keep, Submit).
 - Not for app destinations (`Sidebar`, `NavigationRail`, `TabBar`), not for a form's Cancel and submit row (`ActionBar`), and never together with a `TabBar` on a phone.
@@ -12,7 +12,7 @@ A toolbar holds a screen's frequent commands in at most three groups along the t
 ## Anatomy
 
 1. **Bar** `.nr-toolbar`: at least `--nr-h-bar` tall (34, 44 on touch), `--nr-gap` between parts. Leading: back and title. Then a spacer. Trailing: groups, then the prominent action.
-2. **Window-controls clearance** `.nr-toolbar__window-controls`: 78 by 30 (`space-64` + `space-14` by `space-24` + `space-6`) for the macOS traffic lights inside the main pane.
+2. **Window-controls clearance** `.nr-toolbar__window-controls`: 78 by 30 (`space-64` + `space-14` by `space-24` + `space-6`) for the macOS traffic lights, in the bar on the window frame.
 3. **Title** `.nr-toolbar__title`: the title step, one line, truncating. Under 15 characters, never the app's name.
 4. **Group** `.nr-toolbar__group`: a `control` capsule, 2 padding (`space-2`), 2 between buttons.
 5. **Button** `.nr-toolbar__button`: 28 by 24 (`--nr-h-control` minus 2 × `space-2` tall), glyph 16 (`size-glyph`, the source's 13pt symbol), `toolbar-glyph`. Its fill sits behind the glyph so a press darkens the fill only. The hit area grows to `--nr-target`.
@@ -31,7 +31,7 @@ A toolbar holds a screen's frequent commands in at most three groups along the t
 
 ## Variants
 
-- **Pane row** (default): no surface of its own; the pane is the glass.
+- **Pane row** (default): no surface of its own; the pane, or the window frame, is the glass.
 - **Floating** (`--floating`): a glass capsule over content (`blur-bar`, `shadow-float`), 8 side padding and 4 above and below: the iPhone bottom toolbar and the M3 floating toolbar.
 - **Docked** (`--docked`): a full-width glass bar, 64 tall, 16 side padding: the M3 docked toolbar, which replaced the bottom app bar.
 

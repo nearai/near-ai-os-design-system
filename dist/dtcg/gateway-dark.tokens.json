@@ -498,12 +498,12 @@
     "space-8": {
       "$type": "dimension",
       "$value": "8px",
-      "$description": "Gap between buttons in a bar, menu padding, list-row column gap."
+      "$description": "The window frame round panes and between them (pane-gap), gap between buttons in a bar, menu padding, list-row column gap."
     },
     "space-10": {
       "$type": "dimension",
       "$value": "10px",
-      "$description": "Gap between panes and between cards (pane-gap, card-gap)."
+      "$description": "Gap between cards (card-gap), a side sheet's inset."
     },
     "space-12": {
       "$type": "dimension",
@@ -552,8 +552,8 @@
     },
     "pane-gap": {
       "$type": "dimension",
-      "$value": "10px",
-      "$description": "Between floating panes in a window (and the window edge on web)."
+      "$value": "8px",
+      "$description": "The window frame: between the panes set into it, and from them to the window edge."
     },
     "pane-padding": {
       "$type": "dimension",
@@ -778,6 +778,11 @@
       "$type": "dimension",
       "$value": "22px",
       "$description": "Tool and folder tile (30 large)."
+    },
+    "size-window-bar": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "The bar on the window frame over the panes: the window controls and the toolbar."
     },
     "size-pane-main": {
       "$type": "dimension",

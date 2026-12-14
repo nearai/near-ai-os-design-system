@@ -559,10 +559,10 @@
   align-items: center;
   background: var(--scrim);
 }
-.nr-sheet-layer--side { flex-direction: row; justify-content: flex-end; align-items: stretch; padding: var(--pane-gap); }
+.nr-sheet-layer--side { flex-direction: row; justify-content: flex-end; align-items: stretch; padding: var(--space-10); }
 /* Documentation only: the layer drawn in place, the uncovered screen above. */
 .nr-sheet-layer--static { position: relative; inset: auto; z-index: auto; overflow: hidden; border-radius: var(--radius-pane); padding-top: var(--space-64); }
-.nr-sheet-layer--static.nr-sheet-layer--side { padding: var(--pane-gap) var(--pane-gap) var(--pane-gap) var(--space-32); }
+.nr-sheet-layer--static.nr-sheet-layer--side { padding: var(--space-10) var(--space-10) var(--space-10) var(--space-32); }
 
 .nr-sheet {
   box-sizing: border-box;

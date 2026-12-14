@@ -6,7 +6,7 @@ The macOS app is the lead desktop client. It is built in SwiftUI and AppKit, and
 
 | Window | Role | Default size | Minimum | Chrome |
 |---|---|---|---|---|
-| Main window | Primary: navigation and content | 1193 × 614 with three panes (440 + 10 + 440 + 10 + 293); opens sized to the panes it shows (890 with the inspector hidden) | Height 560; width is the sum of the visible panes | Hidden title bar; window controls inside the main pane |
+| Main window | Primary: navigation and content | 1205 × 614 with three panes (8 + 440 + 8 + 440 + 8 + 293 + 8); opens sized to the panes it shows (904 with the inspector hidden) | Height 560; width is the sum of the visible panes and the frame | Hidden title bar; window controls on the frame, over the main pane |
 | Settings | Auxiliary, one instance | 780 × 640 | 540 × 420 | Standard title bar; `pane-opaque` |
 | First run | Auxiliary, one instance | 860 × 760; the stage scales down to fit a smaller host | None | Hidden title bar; one full-window stage on the scene (NDS-32) |
 | Review | Auxiliary, or a `Modal` in the main window | 760 × 620 | None | Pane-tier sheet, Close only |
@@ -16,15 +16,15 @@ The macOS app is the lead desktop client. It is built in SwiftUI and AppKit, and
 
 [trace-commons: TraceCommonsAppMain.swift, ThreePane.swift]
 
-## The floating three-pane window
+## The three-pane window
 
-The main window is three floating panes with nothing drawn between them. Each is a `Pane` on the navigation layer: glass, `radius-pane` 20, one `shadow-float`. Everything inside a pane is painted content (NDS-9).
+The main window is one continuous frame with three panes set into it (NDS-54). The frame is the glass darkened with `well`; each `Pane` is on the navigation layer: glass, `radius-pane` 20, the sunken `shadow-pane-inset` lip and no shadow of its own. Everything inside a pane is painted content (NDS-9).
 
-1. **Main pane**, `size-pane-main` 440 by default, always shown. It holds the top row, the `Tabs` and the tab's content; notices float over its top (see *Notices and the gate triad*).
+1. **Main pane**, `size-pane-main` 440 by default, always shown. It holds the `Tabs` and the tab's content; notices float over its top (see *Notices and the gate triad*).
 2. **Content pane**, flexible, at least `size-pane-content-min` 360. It holds the map, a canvas, a transcript or a document. Overlays on it (segmented tabs, a zoom toolbar, a node card) sit on the floating layer, never as a second glass pane.
 3. **Inspector**, `size-pane-inspector` 293, two thirds of the main pane. It holds detail for the selection.
 
-Panes sit `pane-gap` 10 apart. On macOS the window background is clear, so the panes meet the window edge; in the web shell the same gap separates them from the window edge.
+The frame shows `pane-gap` 8 round the panes and between them, and 40 (`size-window-bar`) above them for the window controls and the toolbar. The desktop never shows between two panes. A double-click on the bar expands the window to fill the screen and another restores it, following the system's title-bar setting.
 
 - Turning the content pane or the inspector on grows the window to the right by the pane plus its gap; turning it off shrinks it from the right. The left edge stays put (NDS-35).
 - When the screen edge is in the way, the window slides left by exactly as much as it must: the new pane is fully on screen, the window's right edge sits on the screen edge, and the main pane keeps its width. The slide is animated with the pane. Closing a pane never snaps the window back to the edge.
@@ -61,7 +61,9 @@ Events open the inspector; nothing closes it but the person.
 
 [trace-commons: MonitorShell.swift, SessionReviewCard.swift, InspectorPrompts.swift; the Decisions card menu, #1902]
 
-## The main pane top row
+## The window bar
+
+The bar sits on the frame over the main pane and is as wide as it, so nothing in it moves when a pane opens.
 
 - **Leading.** Clear space for the window controls. macOS reserves 78 × 30 and centers the row on the traffic lights. On Windows and Linux the caption buttons sit at the trailing edge, so the clearance moves there and an app menu button takes the leading end.
 - **Trailing.** One `Toolbar` group: a control-tier capsule with `space-2` padding holding `IconButton` toggles (Graph, Map, Inspector). A toggle whose pane is hidden draws its glyph in `toolbar-glyph-off`; a toggle whose menu is open takes `toolbar-expanded` (Gateway fills it with the accent). A toggle that does not apply to the current tab is disabled, not hidden (Graph outside Traces). After the group, a round 28 `IconButton` opens Settings.
@@ -213,7 +215,8 @@ A skipped or partial send never looks like success: the toast or a withheld line
 | Measure | Value | Token |
 |---|---|---|
 | Main, content minimum, inspector panes | 440, 360, 293 | `size-pane-main`, `size-pane-content-min`, `size-pane-inspector` |
-| Gap between panes | 10 | `pane-gap` |
+| Frame round and between panes | 8 | `pane-gap` |
+| Window bar | 40 | `size-window-bar` |
 | First launch shows the inspector, the content pane | 900, 1100 | `bp-inspector`, `bp-map` |
 | Shell reflow (Windows, Linux, web) | 600, 840, 1200, 1600 | `bp-medium`, `bp-expanded`, `bp-large`, `bp-xlarge` |
 | Modal widths, insets | 780 or 450; 28 sides, 52 top | `size-modal-width`, `size-modal-narrow`, `modal-inset`, `modal-inset-top` |
@@ -305,7 +308,7 @@ The shells render every pattern above with the web components. These are the dif
 | Toolkit | SwiftUI and AppKit | Tauri (WebView2), React components on the parent tokens | Tauri (WebKitGTK), same components |
 | Panes | Liquid Glass `regular` tinted with the veil on macOS 26 and later, vibrancy on 14 to 25, then `glass-veil` and `pane-fill` (NDS-7) | Windows 11: Mica behind the window, `glass-veil` and `pane-fill` painted over it. Without Mica: `.nr-scene` with `blur-pane` | `pane-base`, with blur only where the compositor provides it and the frame budget holds |
 | Floating layer | Painted over a within-window blur | `.nr-floating`; separate flyouts on Acrylic | `.nr-floating`, or `pane-base` |
-| Frame | Hidden title bar; traffic lights in the main pane | System title bar and caption buttons, or content extended into the title bar with the system buttons kept | The desktop's own decorations |
+| Frame | Hidden title bar; traffic lights on the frame | System title bar and caption buttons, or content extended into the title bar with the system buttons kept | The desktop's own decorations |
 | Window corners | System | The OS rounds a system frame; `radius-window` 22 only on a window the app draws, such as the tray panel | Same as Windows |
 | Commands | Menu bar | App menu button and `CommandPalette` (Ctrl+K) | Same as Windows |
 | Ambient surface | Menu-bar panel, edge rail | Notification-area flyout | Tray, where supported |
